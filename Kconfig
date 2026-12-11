@@ -1,0 +1,4 @@
+config TOTEM_REPORT
+    bool "Tell the computer the layer, held key positions and modifiers (for the on-screen keyboard)"
+    default y
+    depends on RAW_HID

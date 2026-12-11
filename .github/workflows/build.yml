@@ -5,6 +5,10 @@ on:
     paths:
       - "config/**"
       - "build.yaml"
+      - "src/**"
+      - "zephyr/**"
+      - "Kconfig"
+      - "CMakeLists.txt"
       - ".github/workflows/build.yml"
   workflow_dispatch:
 
