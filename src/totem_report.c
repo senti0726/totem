@@ -41,7 +41,7 @@ static void send_state(void) {
 }
 
 static int totem_report_listener(const zmk_event_t *eh) {
-    const struct position_state_changed *pos = as_position_state_changed(eh);
+    const struct zmk_position_state_changed *pos = as_zmk_position_state_changed(eh);
     if (pos) {
         if (pos->position < POS_BYTES * 8) {
             uint8_t bit = 1 << (pos->position % 8);
@@ -55,7 +55,7 @@ static int totem_report_listener(const zmk_event_t *eh) {
         return ZMK_EV_EVENT_BUBBLE;
     }
 
-    const struct keycode_state_changed *kc = as_keycode_state_changed(eh);
+    const struct zmk_keycode_state_changed *kc = as_zmk_keycode_state_changed(eh);
     if (kc) {
         if (kc->usage_page == HID_USAGE_KEY && kc->keycode >= 0xE0 && kc->keycode <= 0xE7) {
             uint8_t bit = 1 << (kc->keycode - 0xE0);
@@ -72,13 +72,13 @@ static int totem_report_listener(const zmk_event_t *eh) {
         return ZMK_EV_EVENT_BUBBLE;
     }
 
-    if (as_layer_state_changed(eh)) {
+    if (as_zmk_layer_state_changed(eh)) {
         send_state();
     }
     return ZMK_EV_EVENT_BUBBLE;
 }
 
 ZMK_LISTENER(totem_report, totem_report_listener);
-ZMK_SUBSCRIPTION(totem_report, position_state_changed);
-ZMK_SUBSCRIPTION(totem_report, keycode_state_changed);
-ZMK_SUBSCRIPTION(totem_report, layer_state_changed);
+ZMK_SUBSCRIPTION(totem_report, zmk_position_state_changed);
+ZMK_SUBSCRIPTION(totem_report, zmk_keycode_state_changed);
+ZMK_SUBSCRIPTION(totem_report, zmk_layer_state_changed);
