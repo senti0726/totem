@@ -1,0 +1,4 @@
+name: totem-report
+build:
+  cmake: .
+  kconfig: Kconfig

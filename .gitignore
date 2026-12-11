@@ -7,7 +7,8 @@ result/
 .west/
 .build/
 zmk/
-zephyr/
+/zephyr/*
+!/zephyr/module.yml
 modules/
 optional/
 .vscode/
