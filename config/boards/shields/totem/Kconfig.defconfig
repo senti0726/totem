@@ -37,6 +37,16 @@ endif
 
 if SHIELD_TOTEM_LEFT
 
+# No dongle here: the left half is the central and talks to the computer itself.
+config ZMK_SPLIT_ROLE_CENTRAL
+    default y
+
+config ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING
+    default y
+
+config ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_PROXY
+    default y
+
 config USB_DEVICE_PRODUCT
     default "Totem Left"
 
