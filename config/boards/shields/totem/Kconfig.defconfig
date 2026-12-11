@@ -38,6 +38,9 @@ endif
 if SHIELD_TOTEM_LEFT
 
 # No dongle here: the left half is the central and talks to the computer itself.
+config ZMK_KEYBOARD_NAME
+    default "TOTEM"
+
 config ZMK_SPLIT_ROLE_CENTRAL
     default y
 
