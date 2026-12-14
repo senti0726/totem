@@ -278,6 +278,9 @@ def parse_binding(binding_str):
     if behavior == "tog":
         return (layer_label(args[0]) if args else "Tog", None, False)
 
+    if behavior in ("td_clr", "td_clra"):
+        return ("BTClr" if behavior == "td_clr" else "ClrAll", None, False)
+
     if behavior in ("bootloader", "td_boot"):
         return ("Boot", None, False)
 

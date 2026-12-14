@@ -103,6 +103,22 @@
             tapping-term-ms = <250>;
             bindings = <&none>, <&bootloader>;
         };
+
+        // Double-tap to clear Bluetooth pairings: a single stray press cut the
+        // keyboard off from the laptop (2026-12-14)
+        td_clr: tap_dance_bt_clear {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <250>;
+            bindings = <&none>, <&bt BT_CLR>;
+        };
+
+        td_clra: tap_dance_bt_clear_all {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <250>;
+            bindings = <&none>, <&bt BT_CLR_ALL>;
+        };
     };
 
     // ══════════════════════════════════════════════════════════════
@@ -455,8 +471,8 @@
             display-name = "MEDIA";
             bindings = <
               &td_boot  &none     &none      &none      &none             &kp C_BRI_DN  &kp C_BRI_UP  &bt BT_PRV    &bt BT_NXT    &none
-              &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &bt BT_CLR        &out OUT_TOG  &kp C_PREV    &kp C_VOL_DN  &kp C_VOL_UP  &kp C_NEXT
-&out OUT_USB  &none     &none     &none      &none      &bt BT_CLR_ALL    &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &out OUT_BLE
+              &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &td_clr           &out OUT_TOG  &kp C_PREV    &kp C_VOL_DN  &kp C_VOL_UP  &kp C_NEXT
+&out OUT_USB  &none     &none     &none      &none      &td_clra          &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &out OUT_BLE
                                   &trans     &none      &none             &kp C_STOP    &kp C_PP      &kp C_MUTE
             >;
         };
