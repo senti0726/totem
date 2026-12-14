@@ -2,8 +2,11 @@
 // Home row mods (GACS), Miryoku's six thumb keys and the layers they hold,
 // plus combos, mouse keys, caps word and a toggled Game layer.
 //
-//     left  thumbs: Esc / MEDIA    Space / NAV    Tab / MOUSE
-//     right thumbs: Enter / SYM    Bksp / NUM     Del / FUN
+//     left  thumbs: Esc / MEDIA    Space / NAV    Meta / MOUSE
+//     right thumbs: Enter / SYM    Bksp / NUM     Ctrl+A / FUN
+// Own changes to Miryoku: a tap of the MOUSE thumb is Meta (the laptop's leader,
+// no hold needed) and a tap of the FUN thumb is Ctrl+A (the tmux prefix).
+// Tab moved to the S+D+F combo, Delete to NAV + the same right thumb.
 // ── Mouse speed tuning ──────────────────────────────────────────────
 
 #define MOUSE_TIME_TO_MAX_SPEED 800
@@ -424,7 +427,7 @@
            &kp Q        &kp W        &kp E         &kp R                    &kp T        &kp Y    &kp U                    &kp I         &kp O        &kp P
            &hml LGUI A  &hml LALT S  &hml LCTRL D  &hml LSHFT F             &kp G        &kp H    &hmr RSHFT J             &hmr RCTRL K  &hmr RALT L  &hmr RGUI SQT
 &kp LSHFT  &kp Z        &kp X        &kp C         &hml LS(LC(LA(LGUI))) V  &kp B        &kp N    &hmr RS(RC(RA(RGUI))) M  &kp COMMA     &kp DOT      &kp FSLH       &kp RSHFT
-                                     &lt_th MEDIA ESC  &lt_th NAV SPACE     &lt_th MOUSE TAB    &lt_th SYM RET  &lt_th NUM BSPC  &lt_th FUN DEL
+                                     &lt_th MEDIA ESC  &lt_th NAV SPACE     &lt_th MOUSE LGUI   &lt_th SYM RET  &lt_th NUM BSPC  &lt_th FUN LC(A)
             >;
         };
 
