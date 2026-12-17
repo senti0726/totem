@@ -10,10 +10,10 @@ ZMK firmware for the [TOTEM](https://github.com/GEIGEIGEIST/TOTEM) 38-key split 
 
 | | Outer | Middle | Inner |
 |---|---|---|---|
-| Left hand | Esc / **Media** | Space / **Nav** | Tab / **Mouse** |
-| Right hand | Delete / **Fun** | Backspace / **Num** | Enter / **Sym** |
+| Left hand | Esc / **Media** | Space / **Nav** | Meta / **Mouse** |
+| Right hand | Ctrl+A / **Fun** | Backspace / **Num** | Enter / **Sym** |
 
-Tap for the key, hold for the layer. The hand holding a layer gets the home row mods; the other hand gets the layer's keys.
+Tap for the key, hold for the layer. The hand holding a layer gets the home row mods, with **Tab below Ctrl** (C on the left, comma on the right); the other hand gets the layer's keys.
 
 ### Base (QWERTY)
 
@@ -27,7 +27,7 @@ Tap for the key, hold for the layer. The hand holding a layer gets the home row 
 
 ![Nav Layer](./assets/svg/layers/nav.svg)
 
-### Mouse (hold Tab)
+### Mouse (hold Meta)
 
 ![Mouse Layer](./assets/svg/layers/mouse.svg)
 
