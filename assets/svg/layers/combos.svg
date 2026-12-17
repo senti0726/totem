@@ -485,8 +485,8 @@
       <path d="M 97,223 Q 87.6,210.5 92.0,195.5" class="combo" />
       <path d="M 148,118 Q 144.8,126.8 150.0,134.6250000000109" class="combo" />
       <path d="M 152,174 Q 141.2,154.8 150.0,134.6250000000109" class="combo" />
-      <path d="M 212,84 Q 202.9,102.2 212.0,120.33333333333334" class="combo" />
-      <path d="M 212,140 Q 207.1,130.2 212.0,120.33333333333334" class="combo" />
+      <path d="M 212,84 Q 205.0,98.0 212.0,112.0" class="combo" />
+      <path d="M 212,140 Q 205.0,126.0 212.0,112.0" class="combo" />
       <path d="M 271,112 Q 265.5,123.0 271.0,134.0625" class="combo" />
       <path d="M 271,168 Q 262.5,151.0 271.0,134.0625" class="combo" />
       <path d="M 330,121 Q 323.0,135.0 330.0,149.0" class="combo" />
@@ -523,9 +523,6 @@
       <path d="M 639,140 Q 628.4,154.1 610.75,154.0" class="combo" />
       <path d="M 639,140 Q 657.8,141.2 668.1500008106233,157.0" class="combo" />
       <path d="M 699,174 Q 687.8,157.8 668.1500008106233,157.0" class="combo" />
-      <path d="M 148,118 Q 174.6,93.9 210.33333333333334,96.33333333333334" class="combo" />
-      <path d="M 212,84 L 210.33333333333334,96.33333333333334" class="combo" />
-      <path d="M 271,112 Q 237.2,117.7 210.33333333333334,96.33333333333334" class="combo" />
       <path d="M 271,112 Q 348.2,98.0 425.5,112.0" class="combo" />
       <path d="M 580,112 Q 502.8,98.0 425.5,112.0" class="combo" />
       <path d="M 255,236 Q 340.2,250.0 425.5,236.0" class="combo" />
@@ -579,7 +576,7 @@
         <rect rx="4" ry="4" x="-14.0" y="-10.0" width="28" height="20" class="combo" />
         <text x="0" y="0" class="combo">`</text>
       </g>
-      <g transform="translate(212.0, 120.33333333333334)">
+      <g transform="translate(212.0, 112.0)">
         <rect rx="4" ry="4" x="-14.0" y="-10.0" width="28" height="20" class="combo" />
         <text x="0" y="0" class="combo">\</text>
       </g>
@@ -654,10 +651,6 @@
       <g transform="translate(668.1500008106233, 157.0)">
         <rect rx="4" ry="4" x="-14.0" y="-10.0" width="28" height="20" class="combo" />
         <text x="0" y="0" class="combo">}</text>
-      </g>
-      <g transform="translate(210.33333333333334, 96.33333333333334)">
-        <rect rx="4" ry="4" x="-17.8" y="-10.0" width="35.6" height="20" class="combo" />
-        <text x="0" y="0" class="combo">Tab</text>
       </g>
       <g transform="translate(425.5, 112.0)">
         <rect rx="4" ry="4" x="-28.6" y="-10.0" width="57.2" height="20" class="combo" />
