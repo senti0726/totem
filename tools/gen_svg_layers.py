@@ -282,6 +282,12 @@ def parse_binding(binding_str):
     if behavior in ("td_clr", "td_clra"):
         return ("BTClr" if behavior == "td_clr" else "ClrAll", None, False)
 
+    if behavior in ("td_btp", "td_btn"):
+        return ("BTPrv" if behavior == "td_btp" else "BTNxt", None, False)
+
+    if behavior.startswith("td_bt"):
+        return (f"BT{int(behavior[5:]) + 1}", None, False)
+
     if behavior in ("bootloader", "td_boot"):
         return ("Boot", None, False)
 

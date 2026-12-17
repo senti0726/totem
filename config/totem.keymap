@@ -123,6 +123,57 @@
             tapping-term-ms = <250>;
             bindings = <&none>, <&bt BT_CLR_ALL>;
         };
+
+        // Double-tap to change Bluetooth slot too: one stray tap selected an empty
+        // slot, so nothing typed although the laptop stayed connected (2026-12-17)
+        td_bt0: tap_dance_bt_sel_0 {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <250>;
+            bindings = <&none>, <&bt BT_SEL 0>;
+        };
+
+        td_bt1: tap_dance_bt_sel_1 {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <250>;
+            bindings = <&none>, <&bt BT_SEL 1>;
+        };
+
+        td_bt2: tap_dance_bt_sel_2 {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <250>;
+            bindings = <&none>, <&bt BT_SEL 2>;
+        };
+
+        td_bt3: tap_dance_bt_sel_3 {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <250>;
+            bindings = <&none>, <&bt BT_SEL 3>;
+        };
+
+        td_bt4: tap_dance_bt_sel_4 {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <250>;
+            bindings = <&none>, <&bt BT_SEL 4>;
+        };
+
+        td_btp: tap_dance_bt_prev {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <250>;
+            bindings = <&none>, <&bt BT_PRV>;
+        };
+
+        td_btn: tap_dance_bt_next {
+            compatible = "zmk,behavior-tap-dance";
+            #binding-cells = <0>;
+            tapping-term-ms = <250>;
+            bindings = <&none>, <&bt BT_NXT>;
+        };
     };
 
     // ══════════════════════════════════════════════════════════════
@@ -466,9 +517,9 @@
         media_layer {
             display-name = "MEDIA";
             bindings = <
-              &td_boot  &none     &none      &none      &none             &kp C_BRI_DN  &kp C_BRI_UP  &bt BT_PRV    &bt BT_NXT    &none
+              &td_boot  &none     &none      &none      &none             &kp C_BRI_DN  &kp C_BRI_UP  &td_btp       &td_btn       &none
               &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &td_clr           &out OUT_TOG  &kp C_PREV    &kp C_VOL_DN  &kp C_VOL_UP  &kp C_NEXT
-&out OUT_USB  &none     &none     &kp TAB    &none      &td_clra          &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &out OUT_BLE
+&out OUT_USB  &none     &none     &kp TAB    &none      &td_clra          &td_bt0       &td_bt1       &td_bt2       &td_bt3       &td_bt4       &out OUT_BLE
                                   &trans     &none      &none             &kp C_STOP    &kp C_PP      &kp C_MUTE
             >;
         };
