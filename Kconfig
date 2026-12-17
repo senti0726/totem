@@ -2,3 +2,8 @@ config TOTEM_REPORT
     bool "Tell the computer the layer, held key positions and modifiers (for the on-screen keyboard)"
     default y
     depends on RAW_HID
+
+config TOTEM_BLE_ACTIVE_ONLY
+    bool "Stay connected only to the selected Bluetooth slot's host (other paired hosts get dropped)"
+    default y
+    depends on ZMK_BLE && (!ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL)
