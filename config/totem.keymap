@@ -8,6 +8,8 @@
 // no hold needed) and a tap of the FUN thumb is Ctrl+A (the tmux prefix).
 // Tab sits below Ctrl (C, or comma on the right) on the mod side of every
 // layer; Delete is NAV + the same right thumb.
+// GAME: Esc on the outer left pinky, F and G swapped, outer left thumb held = GNUM
+// (1-9 on W E R / S D F / X C V).
 // ── Mouse speed tuning ──────────────────────────────────────────────
 
 #define MOUSE_TIME_TO_MAX_SPEED 800
@@ -33,6 +35,7 @@
 #define SYM    5
 #define FUN    6
 #define GAME   7
+#define GNUM   8
 
 // Key position groups for reference:
 //          0  1  2  3  4     5  6  7  8  9       <- top
@@ -504,9 +507,21 @@
             display-name = "GAME";
             bindings = <
         &kp TAB         &kp Q         &kp UP_ARROW  &kp E            &kp R     &kp N1  &kp N2     &kp N3         &kp N4   &kp N5
-        &kp LEFT_SHIFT  &kp LEFT      &kp DOWN      &kp RIGHT_ARROW  &kp G     &kp N6  &kp N7     &kp N8         &kp N9   &kp N0
-&kp LSHIFT  &kp LCTRL       &kp LEFT_GUI  &kp X         &kp C            &kp V    &kp N    &kp M     &kp COMMA  &kp DOT  &kp FSLH  &tog GAME
-                                          &kp ESC       &kp SPACE        &kp F    &kp RET  &kp BSPC  &kp DEL
+        &kp LEFT_SHIFT  &kp LEFT      &kp DOWN      &kp RIGHT_ARROW  &kp F     &kp N6  &kp N7     &kp N8         &kp N9   &kp N0
+&kp ESC     &kp LCTRL       &kp LEFT_GUI  &kp X         &kp C            &kp V    &kp N    &kp M     &kp COMMA  &kp DOT  &kp FSLH  &tog GAME
+                                          &mo GNUM      &kp SPACE        &kp G    &kp RET  &kp BSPC  &kp DEL
+            >;
+        };
+
+        // Hold the GAME layer's outer left thumb: W E R / S D F / X C V
+        // become 1-9, so numbers stay under the left hand (right is on the mouse)
+        gnum_layer {
+            display-name = "GNUM";
+            bindings = <
+        &trans  &kp N1  &kp N2  &kp N3  &trans    &trans  &trans  &trans  &trans  &trans
+        &trans  &kp N4  &kp N5  &kp N6  &trans    &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &kp N7  &kp N8  &kp N9  &trans    &trans  &trans  &trans  &trans  &trans  &trans
+                        &trans  &trans  &trans    &trans  &trans  &trans
             >;
         };
     };
