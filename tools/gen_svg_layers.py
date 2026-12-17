@@ -43,10 +43,11 @@ HELD_THUMBS = {
     5: 35,   # SYM   → hold Enter thumb
     6: 37,   # FUN   → hold Delete thumb
     # GAME (7) is toggled, no held thumb
+    8: 32,   # GNUM  → hold the outer left thumb in GAME
 }
 
-LAYER_NAMES = ["base", "nav", "mouse", "media", "num", "sym", "fun", "game"]
-LAYER_DISPLAY = ["Base (QWERTY)", "Nav", "Mouse", "Media", "Num", "Sym", "Fun", "Game"]
+LAYER_NAMES = ["base", "nav", "mouse", "media", "num", "sym", "fun", "game", "gnum"]
+LAYER_DISPLAY = ["Base (QWERTY)", "Nav", "Mouse", "Media", "Num", "Sym", "Fun", "Game", "Game 1-9"]
 
 # ── Key code → display label mapping ──────────────────────────────────
 
@@ -103,9 +104,9 @@ MOD_LABELS = {
 
 LAYER_LABELS = {
     "BASE": "Base", "NAV": "Nav", "MOUSE": "Mouse", "MEDIA": "Media",
-    "NUM": "Num", "SYM": "Sym", "FUN": "Fun", "GAME": "Game",
+    "NUM": "Num", "SYM": "Sym", "FUN": "Fun", "GAME": "Game", "GNUM": "1-9",
     "0": "Base", "1": "Nav", "2": "Mouse", "3": "Media",
-    "4": "Num", "5": "Sym", "6": "Fun", "7": "Game",
+    "4": "Num", "5": "Sym", "6": "Fun", "7": "Game", "8": "1-9",
 }
 
 
