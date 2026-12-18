@@ -301,7 +301,7 @@
       </g>
       <g transform="translate(212, 28)" class="key keypos-2">
         <rect rx="6" ry="6" x="-28" y="-26" width="55" height="52" class="key" />
-        <text x="0" y="0" class="key tap">↑</text>
+        <text x="0" y="0" class="key tap">W</text>
       </g>
       <g transform="translate(271, 56)" class="key keypos-3">
         <rect rx="6" ry="6" x="-28" y="-26" width="55" height="52" class="key" />
@@ -337,15 +337,15 @@
       </g>
       <g transform="translate(148, 118) rotate(-4.0)" class="key keypos-11">
         <rect rx="6" ry="6" x="-28" y="-26" width="55" height="52" class="key" />
-        <text x="0" y="0" class="key tap">←</text>
+        <text x="0" y="0" class="key tap">A</text>
       </g>
       <g transform="translate(212, 84)" class="key keypos-12">
         <rect rx="6" ry="6" x="-28" y="-26" width="55" height="52" class="key" />
-        <text x="0" y="0" class="key tap">↓</text>
+        <text x="0" y="0" class="key tap">S</text>
       </g>
       <g transform="translate(271, 112)" class="key keypos-13">
         <rect rx="6" ry="6" x="-28" y="-26" width="55" height="52" class="key" />
-        <text x="0" y="0" class="key tap">→</text>
+        <text x="0" y="0" class="key tap">D</text>
       </g>
       <g transform="translate(330, 121)" class="key keypos-14">
         <rect rx="6" ry="6" x="-28" y="-26" width="55" height="52" class="key" />

@@ -8,7 +8,7 @@
 // no hold needed) and a tap of the FUN thumb is Ctrl+A (the tmux prefix).
 // Tab sits below Ctrl (C, or comma on the right) on the mod side of every
 // layer; Delete is NAV + the same right thumb.
-// GAME: Esc on the outer left pinky, F and G swapped, outer left thumb held = GNUM
+// GAME: WASD (not arrows), Esc on the outer left pinky, F and G swapped, outer left thumb held = GNUM
 // (1-9 on W E R / S D F / X C V).
 // ── Mouse speed tuning ──────────────────────────────────────────────
 
@@ -557,8 +557,8 @@
         game_layer {
             display-name = "GAME";
             bindings = <
-        &kp TAB         &kp Q         &kp UP_ARROW  &kp E            &kp R     &kp N1  &kp N2     &kp N3         &kp N4   &kp N5
-        &kp LEFT_SHIFT  &kp LEFT      &kp DOWN      &kp RIGHT_ARROW  &kp F     &kp N6  &kp N7     &kp N8         &kp N9   &kp N0
+        &kp TAB         &kp Q         &kp W         &kp E            &kp R     &kp N1  &kp N2     &kp N3         &kp N4   &kp N5
+        &kp LEFT_SHIFT  &kp A         &kp S         &kp D            &kp F     &kp N6  &kp N7     &kp N8         &kp N9   &kp N0
 &kp ESC     &kp LCTRL       &kp LEFT_GUI  &kp X         &kp C            &kp V    &kp N    &kp M     &kp COMMA  &kp DOT  &kp FSLH  &tog GAME
                                           &mo GNUM      &kp SPACE        &kp G    &kp RET  &kp BSPC  &kp DEL
             >;
