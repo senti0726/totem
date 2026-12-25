@@ -89,6 +89,7 @@ KEY_LABELS = {
     # Edit
     "K_UNDO": "Undo", "K_CUT": "Cut", "K_COPY": "Copy",
     "K_PASTE": "Paste", "K_REDO": "Redo",
+    "EDGE_L": "Edge ←", "EDGE_B": "Edge ↓", "EDGE_T": "Edge ↑", "EDGE_R": "Edge →",
     "K_BACK": "Back", "K_FORWARD": "Fwd", "K_APP": "App",
     "K_MUTE": "Mute",
     # Keypad

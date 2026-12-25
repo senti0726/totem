@@ -297,19 +297,19 @@
       </g>
       <g transform="translate(144, 62) rotate(-4.0)" class="key keypos-1">
         <rect rx="6" ry="6" x="-28" y="-26" width="55" height="52" class="key" />
-        <text x="0" y="0" class="key tap"></text>
+        <text x="0" y="0" class="key tap">Edge ←</text>
       </g>
       <g transform="translate(212, 28)" class="key keypos-2">
         <rect rx="6" ry="6" x="-28" y="-26" width="55" height="52" class="key" />
-        <text x="0" y="0" class="key tap"></text>
+        <text x="0" y="0" class="key tap">Edge ↓</text>
       </g>
       <g transform="translate(271, 56)" class="key keypos-3">
         <rect rx="6" ry="6" x="-28" y="-26" width="55" height="52" class="key" />
-        <text x="0" y="0" class="key tap"></text>
+        <text x="0" y="0" class="key tap">Edge ↑</text>
       </g>
       <g transform="translate(330, 65)" class="key keypos-4">
         <rect rx="6" ry="6" x="-28" y="-26" width="55" height="52" class="key" />
-        <text x="0" y="0" class="key tap"></text>
+        <text x="0" y="0" class="key tap">Edge →</text>
       </g>
       <g transform="translate(520, 65)" class="key keypos-5">
         <rect rx="6" ry="6" x="-28" y="-26" width="55" height="52" class="key" />

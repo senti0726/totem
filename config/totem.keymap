@@ -11,6 +11,8 @@
 // GAME: WASD (not arrows), Esc on the outer left pinky, F and G swapped, outer left thumb held = GNUM
 // (1-9 on W E R / S D F / X C V). Right half: arrows on I J K L, for games that
 // want arrows + Z X C (Cuphead, Silksong); Meta moved from Z's spot to the far corner (P).
+// Screen edges: the free top-row keys of every held layer open the laptop's left / bottom /
+// top / right edge: W E R T under a left thumb, Y U I O under a right one.
 // ── Mouse speed tuning ──────────────────────────────────────────────
 
 #define MOUSE_TIME_TO_MAX_SPEED 800
@@ -43,6 +45,13 @@
 //         10 11 12 13 14    15 16 17 18 19       <- home
 //    20   21 22 23 24 25    26 27 28 29 30   31  <- bottom + side
 //                   32 33 34    35 36 37          <- thumbs
+
+// The laptop's screen edges (dotfiles hypr modules/special.lua binds these four; nothing
+// else there uses them): SunProps, SunFront, Help, Find
+#define EDGE_L K_MENU
+#define EDGE_B K_SELECT
+#define EDGE_T K_HELP
+#define EDGE_R K_FIND
 
 #define KEYS_L 0 1 2 3 4 10 11 12 13 14 20 21 22 23 24 25
 #define KEYS_R 5 6 7 8 9 15 16 17 18 19 26 27 28 29 30 31
@@ -178,7 +187,7 @@
     };
 
     // ══════════════════════════════════════════════════════════════
-    // Combos — 34 total
+    // Combos — 36 total
     // ══════════════════════════════════════════════════════════════
 
     combos {
@@ -371,8 +380,9 @@
         };
 
         // Home row
-        // ( ) > sit on two home-row mods each, so a fast Ctrl+Shift was a held "(".
-        // Tap = the symbol; hold (or a left-hand key meanwhile) = both mods.
+        // ( ) > sit on two home-row mods each. J+K is a plain "(" again (2026-12-25):
+        // Ctrl+Shift is D+J, below. ) and > are tap = the symbol, hold (or a
+        // left-hand key meanwhile) = both mods.
 
         combo_lt {
             timeout-ms = <40>;
@@ -385,7 +395,7 @@
         combo_lpar {
             timeout-ms = <40>;
             key-positions = <16 17>;
-            bindings = <&hmr RC(RSHFT) LPAR>;
+            bindings = <&kp LPAR>;
             require-prior-idle-ms = <280>;
             layers = <BASE>;
         };
@@ -458,6 +468,16 @@
             layers = <BASE>;
         };
 
+        // Ctrl+Shift from both hands, for Ctrl+Shift+V. Without it a fast D, J, V
+        // types "d": hml looks at the first key RELEASED, and V is on D's own half.
+        combo_ctrl_shift {
+            timeout-ms = <80>;
+            key-positions = <12 16>;
+            bindings = <&kp LC(LSHFT)>;
+            require-prior-idle-ms = <150>;
+            layers = <BASE>;
+        };
+
         combo_studio_unlock {
             timeout-ms = <80>;
             key-positions = <32 37>;
@@ -500,7 +520,7 @@
         nav_layer {
             display-name = "NAV";
             bindings = <
-        &td_boot  &none     &none      &none      &none    &kp K_REDO  &kp K_PASTE  &kp K_COPY  &kp K_CUT  &kp K_UNDO
+        &td_boot  &kp EDGE_L  &kp EDGE_B  &kp EDGE_T  &kp EDGE_R    &kp K_REDO  &kp K_PASTE  &kp K_COPY  &kp K_CUT  &kp K_UNDO
         &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &none    &caps_word  &kp LEFT     &kp DOWN    &kp UP     &kp RIGHT
 &trans  &none     &none     &kp TAB    &none      &none    &kp INS     &kp HOME     &kp PG_DN   &kp PG_UP  &kp END     &trans
                             &none      &trans     &none    &kp RET     &kp BSPC     &kp DEL
@@ -510,7 +530,7 @@
         mouse_layer {
             display-name = "MOUSE";
             bindings = <
-        &td_boot  &none     &none      &none      &none    &kp K_REDO  &kp K_PASTE     &kp K_COPY      &kp K_CUT     &kp K_UNDO
+        &td_boot  &kp EDGE_L  &kp EDGE_B  &kp EDGE_T  &kp EDGE_R    &kp K_REDO  &kp K_PASTE     &kp K_COPY      &kp K_CUT     &kp K_UNDO
         &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &none    &none       &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP  &mmv MOVE_RIGHT
 &trans  &none     &none     &kp TAB    &none      &none    &none       &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_UP  &msc SCRL_RIGHT  &trans
                             &none      &none      &trans   &mkp RCLK   &mkp LCLK       &mkp MCLK
@@ -520,7 +540,7 @@
         media_layer {
             display-name = "MEDIA";
             bindings = <
-              &td_boot  &none     &none      &none      &none             &kp C_BRI_DN  &kp C_BRI_UP  &td_btp       &td_btn       &none
+              &td_boot  &kp EDGE_L  &kp EDGE_B  &kp EDGE_T  &kp EDGE_R             &kp C_BRI_DN  &kp C_BRI_UP  &td_btp       &td_btn       &none
               &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &td_clr           &out OUT_TOG  &kp C_PREV    &kp C_VOL_DN  &kp C_VOL_UP  &kp C_NEXT
 &out OUT_USB  &none     &none     &kp TAB    &none      &td_clra          &td_bt0       &td_bt1       &td_bt2       &td_bt3       &td_bt4       &out OUT_BLE
                                   &trans     &none      &none             &kp C_STOP    &kp C_PP      &kp C_MUTE
@@ -530,7 +550,7 @@
         num_layer {
             display-name = "NUM";
             bindings = <
-        &kp LBKT   &kp N7  &kp N8  &kp N9  &kp RBKT     &none  &none      &none      &none     &td_boot
+        &kp LBKT   &kp N7  &kp N8  &kp N9  &kp RBKT     &kp EDGE_L  &kp EDGE_B  &kp EDGE_T  &kp EDGE_R  &td_boot
         &kp SEMI   &kp N4  &kp N5  &kp N6  &kp EQUAL    &none  &kp LSHFT  &kp LCTRL  &kp LALT  &kp LGUI
 &trans  &kp GRAVE  &kp N1  &kp N2  &kp N3  &kp BSLH     &none  &none      &kp TAB    &none     &none     &trans
                            &kp DOT &kp N0  &kp MINUS    &none  &trans     &none
@@ -540,7 +560,7 @@
         sym_layer {
             display-name = "SYM";
             bindings = <
-        &kp LBRC   &kp AMPS  &kp STAR   &kp LPAR   &kp RBRC    &none   &none      &none      &none     &td_boot
+        &kp LBRC   &kp AMPS  &kp STAR   &kp LPAR   &kp RBRC    &kp EDGE_L  &kp EDGE_B  &kp EDGE_T  &kp EDGE_R  &td_boot
         &kp COLON  &kp DLLR  &kp PRCNT  &kp CARET  &kp PLUS    &none   &kp LSHFT  &kp LCTRL  &kp LALT  &kp LGUI
 &trans  &kp TILDE  &kp EXCL  &kp AT     &kp HASH   &kp PIPE    &none   &none      &kp TAB    &none     &none     &trans
                              &kp LPAR   &kp RPAR   &kp UNDER   &trans  &none      &none
@@ -550,7 +570,7 @@
         fun_layer {
             display-name = "FUN";
             bindings = <
-        &kp F12  &kp F7  &kp F8  &kp F9  &kp PSCRN          &none  &none      &none      &none     &td_boot
+        &kp F12  &kp F7  &kp F8  &kp F9  &kp PSCRN          &kp EDGE_L  &kp EDGE_B  &kp EDGE_T  &kp EDGE_R  &td_boot
         &kp F11  &kp F4  &kp F5  &kp F6  &kp SLCK           &none  &kp LSHFT  &kp LCTRL  &kp LALT  &kp LGUI
 &trans  &kp F10  &kp F1  &kp F2  &kp F3  &kp PAUSE_BREAK    &none  &none      &kp TAB    &none     &none     &tog GAME
                          &kp K_APP  &kp SPACE  &kp TAB      &none  &none      &trans
