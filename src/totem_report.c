@@ -8,6 +8,7 @@
  *   [6]    highest active layer
  *   [7]    held modifiers (HID bits: LCtrl LShift LAlt LGui RCtrl RShift RAlt RGui)
  *   [8..12] held key positions, bitmask, position 0 = bit 0 of byte 8
+ *   [13]   1 while J K L are plain keys (src/move_keys.c)
  * Sent on every layer, position or modifier change. Runs on the left half (central),
  * which also sees the right half's positions.
  */
@@ -24,7 +25,9 @@
 
 static uint8_t mods;
 static uint8_t held[POS_BYTES];
-static uint8_t report[13];
+static uint8_t report[14];
+
+bool totem_moving(void);
 
 static void send_state(void) {
     zmk_keymap_layers_state_t layers = zmk_keymap_layer_state();
@@ -37,6 +40,7 @@ static void send_state(void) {
     report[6] = zmk_keymap_highest_layer_active();
     report[7] = mods;
     memcpy(&report[8], held, POS_BYTES);
+    report[13] = IS_ENABLED(CONFIG_TOTEM_MOVE_KEYS) && totem_moving();
     raise_raw_hid_sent_event((struct raw_hid_sent_event){.data = report, .length = sizeof(report)});
 }
 

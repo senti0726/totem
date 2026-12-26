@@ -7,3 +7,8 @@ config TOTEM_BLE_ACTIVE_ONLY
     bool "Stay connected only to the selected Bluetooth slot's host (other paired hosts get dropped)"
     default y
     depends on ZMK_BLE && (!ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL)
+
+config TOTEM_MOVE_KEYS
+    bool "J K L are plain keys while the computer says the program wants movement keys"
+    default y
+    depends on DT_HAS_ZMK_BEHAVIOR_MOVE_KEYS_ENABLED && (!ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL)

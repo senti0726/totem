@@ -1,0 +1,10 @@
+description: Uses the first behavior normally, the second (with only param2) while the computer says keys move
+
+compatible: "zmk,behavior-move-keys"
+
+include: two_param.yaml
+
+properties:
+  bindings:
+    type: phandles
+    required: true

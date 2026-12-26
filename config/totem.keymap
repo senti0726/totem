@@ -108,6 +108,16 @@
             hold-trigger-on-release;
         };
 
+        // ── J K L: home-row mods that turn plain while moving ──
+        // In nvim normal mode and yazi the laptop asks for plain keys (src/move_keys.c),
+        // so a held j repeats at once. The left hand's mods stay.
+
+        mvr: move_keys_right {
+            compatible = "zmk,behavior-move-keys";
+            #binding-cells = <2>;
+            bindings = <&hmr>, <&kp>;
+        };
+
         // ── Thumb Layer-Tap ──
         // Fast activation: hold-preferred, 200ms (RMK HoldOnOtherPress)
 
@@ -522,7 +532,7 @@
             display-name = "BASE";
             bindings = <
            &kp Q        &kp W        &kp E         &kp R                    &kp T        &kp Y    &kp U                    &kp I         &kp O        &kp P
-           &hml LGUI A  &hml LALT S  &hml LCTRL D  &hml LSHFT F             &kp G        &kp H    &hmr RSHFT J             &hmr RCTRL K  &hmr RALT L  &hmr RGUI SQT
+           &hml LGUI A  &hml LALT S  &hml LCTRL D  &hml LSHFT F             &kp G        &kp H    &mvr RSHFT J             &mvr RCTRL K  &mvr RALT L  &hmr RGUI SQT
 &kp LSHFT  &kp Z        &kp X        &kp C         &hml LS(LC(LA(LGUI))) V  &kp B        &kp N    &hmr RS(RC(RA(RGUI))) M  &kp COMMA     &kp DOT      &kp FSLH       &kp RSHFT
                                      &lt_th MEDIA ESC  &lt_th NAV SPACE     &lt_th MOUSE LGUI   &lt_th SYM RET  &lt_th NUM BSPC  &lt_th FUN LC(A)
             >;

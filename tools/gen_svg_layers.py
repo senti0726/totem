@@ -210,7 +210,7 @@ def parse_binding(binding_str):
     if behavior == "kp":
         return (key_label(args[0]) if args else "?", None, False)
 
-    if behavior in ("hml", "hmr"):
+    if behavior in ("hml", "hmr", "mvr"):
         tap = key_label(args[1]) if len(args) > 1 else "?"
         hold = mod_label(args[0]) if args else "?"
         return (tap, hold, False)
