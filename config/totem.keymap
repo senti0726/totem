@@ -12,8 +12,9 @@
 // (1-9 on W E R / S D F / X C V). Right half: arrows on I J K L, for games that
 // want arrows + Z X C (Cuphead, Silksong); Meta moved from Z's spot to the far corner (P).
 // Screen edges: the free top-row keys of every held layer open the laptop's left / bottom /
-// top / right edge: W E R T under a left thumb, Y U I O under a right one.
-// Zoom: MOUSE + G / B = the app in / out, H / N = the whole screen in / out, V = both back.
+// top / right edge: Q W E R under a left thumb, U I O P under a right one. The double-tap
+// boot key sits beside them, on T and Y.
+// Zoom: MOUSE + G / B = a touchpad pinch in / out, H / N = the whole screen in / out, V = both back.
 // ── Mouse speed tuning ──────────────────────────────────────────────
 
 #define MOUSE_TIME_TO_MAX_SPEED 800
@@ -54,11 +55,14 @@
 #define EDGE_T K_HELP
 #define EDGE_R K_FIND
 
-// Whole-screen zoom, bound in dotfiles hypr modules/window.lua:
-// XF86ZoomIn, XF86ZoomOut, XF86ZoomReset
+// Zoom, bound in dotfiles hypr modules/window.lua. Whole screen: XF86ZoomIn, XF86ZoomOut.
+// Touchpad pinch (no key can send one, the laptop makes it): XF86GraphicsEditor,
+// XF86Presentation, picked because nothing uses them. Both back: XF86ZoomReset.
 #define SCR_IN  C_AC_ZOOM_IN
 #define SCR_OUT C_AC_ZOOM_OUT
-#define SCR_OFF C_AC_ZOOM
+#define PIN_IN  C_AL_GRAPHICS_EDITOR
+#define PIN_OUT C_AL_PRESENTATION
+#define ZOOM_0  C_AC_ZOOM
 
 #define KEYS_L 0 1 2 3 4 10 11 12 13 14 20 21 22 23 24 25
 #define KEYS_R 5 6 7 8 9 15 16 17 18 19 26 27 28 29 30 31
@@ -190,17 +194,6 @@
             #binding-cells = <0>;
             tapping-term-ms = <250>;
             bindings = <&none>, <&bt BT_NXT>;
-        };
-    };
-
-    macros {
-        // The app's zoom (Ctrl+0) and the whole screen's, both back to normal
-        zoom_off: zoom_off {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            wait-ms = <20>;
-            tap-ms = <20>;
-            bindings = <&kp LC(N0)>, <&kp SCR_OFF>;
         };
     };
 
@@ -522,7 +515,7 @@
         compatible = "zmk,keymap";
 
         // Layers follow Miryoku: the hand holding the layer gets the home-row
-        // mods (and a double-tap bootloader key on its top corner), the other
+        // mods (and a double-tap bootloader key on its inner top key), the other
         // hand gets the layer's keys. The outer pinky keys stay Shift.
 
         base_layer {
@@ -538,7 +531,7 @@
         nav_layer {
             display-name = "NAV";
             bindings = <
-        &td_boot  &kp EDGE_L  &kp EDGE_B  &kp EDGE_T  &kp EDGE_R    &kp K_REDO  &kp K_PASTE  &kp K_COPY  &kp K_CUT  &kp K_UNDO
+        &kp EDGE_L  &kp EDGE_B  &kp EDGE_T  &kp EDGE_R  &td_boot    &kp K_REDO  &kp K_PASTE  &kp K_COPY  &kp K_CUT  &kp K_UNDO
         &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &none    &caps_word  &kp LEFT     &kp DOWN    &kp UP     &kp RIGHT
 &trans  &none     &none     &kp TAB    &none      &none    &kp INS     &kp HOME     &kp PG_DN   &kp PG_UP  &kp END     &trans
                             &none      &trans     &none    &kp RET     &kp BSPC     &kp DEL
@@ -548,9 +541,9 @@
         mouse_layer {
             display-name = "MOUSE";
             bindings = <
-        &td_boot  &kp EDGE_L  &kp EDGE_B  &kp EDGE_T  &kp EDGE_R    &kp K_REDO  &kp K_PASTE     &kp K_COPY      &kp K_CUT     &kp K_UNDO
-        &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &kp LC(EQUAL)    &kp SCR_IN  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP  &mmv MOVE_RIGHT
-&trans  &none     &none     &kp TAB    &zoom_off  &kp LC(MINUS)    &kp SCR_OUT  &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_UP  &msc SCRL_RIGHT  &trans
+        &kp EDGE_L  &kp EDGE_B  &kp EDGE_T  &kp EDGE_R  &td_boot    &kp K_REDO  &kp K_PASTE     &kp K_COPY      &kp K_CUT     &kp K_UNDO
+        &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &kp PIN_IN    &kp SCR_IN  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_UP  &mmv MOVE_RIGHT
+&trans  &none     &none     &kp TAB    &kp ZOOM_0  &kp PIN_OUT    &kp SCR_OUT  &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_UP  &msc SCRL_RIGHT  &trans
                             &none      &none      &trans   &mkp RCLK   &mkp LCLK       &mkp MCLK
             >;
         };
@@ -558,7 +551,7 @@
         media_layer {
             display-name = "MEDIA";
             bindings = <
-              &td_boot  &kp EDGE_L  &kp EDGE_B  &kp EDGE_T  &kp EDGE_R             &kp C_BRI_DN  &kp C_BRI_UP  &td_btp       &td_btn       &none
+              &kp EDGE_L  &kp EDGE_B  &kp EDGE_T  &kp EDGE_R  &td_boot             &kp C_BRI_DN  &kp C_BRI_UP  &td_btp       &td_btn       &none
               &kp LGUI  &kp LALT  &kp LCTRL  &kp LSHFT  &td_clr           &out OUT_TOG  &kp C_PREV    &kp C_VOL_DN  &kp C_VOL_UP  &kp C_NEXT
 &out OUT_USB  &none     &none     &kp TAB    &none      &td_clra          &td_bt0       &td_bt1       &td_bt2       &td_bt3       &td_bt4       &out OUT_BLE
                                   &trans     &none      &none             &kp C_STOP    &kp C_PP      &kp C_MUTE
@@ -568,7 +561,7 @@
         num_layer {
             display-name = "NUM";
             bindings = <
-        &kp LBKT   &kp N7  &kp N8  &kp N9  &kp RBKT     &kp EDGE_L  &kp EDGE_B  &kp EDGE_T  &kp EDGE_R  &td_boot
+        &kp LBKT   &kp N7  &kp N8  &kp N9  &kp RBKT     &td_boot  &kp EDGE_L  &kp EDGE_B  &kp EDGE_T  &kp EDGE_R
         &kp SEMI   &kp N4  &kp N5  &kp N6  &kp EQUAL    &none  &kp LSHFT  &kp LCTRL  &kp LALT  &kp LGUI
 &trans  &kp GRAVE  &kp N1  &kp N2  &kp N3  &kp BSLH     &none  &none      &kp TAB    &none     &none     &trans
                            &kp DOT &kp N0  &kp MINUS    &none  &trans     &none
@@ -578,7 +571,7 @@
         sym_layer {
             display-name = "SYM";
             bindings = <
-        &kp LBRC   &kp AMPS  &kp STAR   &kp LPAR   &kp RBRC    &kp EDGE_L  &kp EDGE_B  &kp EDGE_T  &kp EDGE_R  &td_boot
+        &kp LBRC   &kp AMPS  &kp STAR   &kp LPAR   &kp RBRC    &td_boot  &kp EDGE_L  &kp EDGE_B  &kp EDGE_T  &kp EDGE_R
         &kp COLON  &kp DLLR  &kp PRCNT  &kp CARET  &kp PLUS    &none   &kp LSHFT  &kp LCTRL  &kp LALT  &kp LGUI
 &trans  &kp TILDE  &kp EXCL  &kp AT     &kp HASH   &kp PIPE    &none   &none      &kp TAB    &none     &none     &trans
                              &kp LPAR   &kp RPAR   &kp UNDER   &trans  &none      &none
@@ -588,7 +581,7 @@
         fun_layer {
             display-name = "FUN";
             bindings = <
-        &kp F12  &kp F7  &kp F8  &kp F9  &kp PSCRN          &kp EDGE_L  &kp EDGE_B  &kp EDGE_T  &kp EDGE_R  &td_boot
+        &kp F12  &kp F7  &kp F8  &kp F9  &kp PSCRN          &td_boot  &kp EDGE_L  &kp EDGE_B  &kp EDGE_T  &kp EDGE_R
         &kp F11  &kp F4  &kp F5  &kp F6  &kp SLCK           &none  &kp LSHFT  &kp LCTRL  &kp LALT  &kp LGUI
 &trans  &kp F10  &kp F1  &kp F2  &kp F3  &kp PAUSE_BREAK    &none  &none      &kp TAB    &none     &none     &tog GAME
                          &kp K_APP  &kp SPACE  &kp TAB      &none  &none      &trans

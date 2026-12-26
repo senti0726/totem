@@ -93,7 +93,7 @@ KEY_LABELS = {
     "K_BACK": "Back", "K_FORWARD": "Fwd", "K_APP": "App",
     "K_MUTE": "Mute",
     # Zoom
-    "LC(EQUAL)": "App+", "LC(MINUS)": "App\u2212", "SCR_IN": "Scr+", "SCR_OUT": "Scr\u2212",
+    "PIN_IN": "Pin+", "PIN_OUT": "Pin\u2212", "ZOOM_0": "Zoom0", "SCR_IN": "Scr+", "SCR_OUT": "Scr\u2212",
     # Keypad
     "KP_PLUS": "+", "KP_MULTIPLY": "*",
 }
@@ -293,9 +293,6 @@ def parse_binding(binding_str):
 
     if behavior in ("bootloader", "td_boot"):
         return ("Boot", None, False)
-
-    if behavior == "zoom_off":
-        return ("Zoom0", None, False)
 
     if behavior == "studio_unlock":
         return ("Studio", None, False)

@@ -51,7 +51,7 @@ Tap for the key, hold for the layer. The hand holding a layer gets the home row 
 
 ![Game Layer](./assets/svg/layers/game.svg)
 
-**Boot** on the top corner key of the hand holding a layer: double-tap to put that half into its bootloader.
+**Boot** on the inner top key (T or Y) of the hand holding a layer: double-tap to put that half into its bootloader.
 
 ## Combos (80ms timeout, Base layer)
 
